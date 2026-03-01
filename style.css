@@ -1,0 +1,561 @@
+:root {
+  --bg: #050816;
+  --bg-elevated: #0b1020;
+  --bg-elevated-soft: #11172a;
+  --accent: #ffb347;
+  --accent-soft: rgba(255, 179, 71, 0.15);
+  --accent-strong: #ff8c42;
+  --danger: #ff4b5c;
+  --danger-soft: rgba(255, 75, 92, 0.15);
+  --success: #4cd964;
+  --success-soft: rgba(76, 217, 100, 0.15);
+  --text: #f5f7ff;
+  --text-muted: #a3acc7;
+  --border-subtle: #22283a;
+  --card-radius: 0.75rem;
+  --focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px var(--accent-strong);
+  --transition-fast: 150ms ease-out;
+  --transition-med: 220ms ease-out;
+  --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 10px 25px rgba(0, 0, 0, 0.35);
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: radial-gradient(circle at top, #1b2340 0, #050816 55%);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Layout */
+
+.app-header {
+  padding: 1.25rem 1.5rem 0.5rem;
+  text-align: center;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.subtitle {
+  margin: 0.25rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.app-main {
+  flex: 1;
+  padding: 0.75rem 1rem 1.5rem;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-areas:
+    "hud"
+    "room"
+    "log";
+  grid-template-rows: auto auto minmax(160px, 1fr);
+  gap: 1rem;
+}
+
+.hud {
+  grid-area: hud;
+  background: linear-gradient(135deg, #0b1020, #151b30);
+  border-radius: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hud-group {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.hud-group-controls {
+  margin-left: auto;
+}
+
+.hud-item {
+  min-width: 120px;
+}
+
+.hud-label {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.hud-value {
+  font-size: 1.1rem;
+}
+
+/* Health bar */
+
+.health-bar {
+  position: relative;
+  width: 180px;
+  max-width: 100%;
+  height: 1.1rem;
+  border-radius: 999px;
+  background: #1a2135;
+  overflow: hidden;
+  border: 1px solid #252c42;
+}
+
+.health-bar-fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #4cd964, #ffb347, #ff4b5c);
+  transition: transform var(--transition-med);
+}
+
+.health-text {
+  position: relative;
+  z-index: 1;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+/* Weapon panel */
+
+.weapon-panel {
+  min-width: 150px;
+  padding: 0.4rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid #2a3148;
+  background: radial-gradient(circle at top left, #262f4a 0, #151b30 55%);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.weapon-panel span:first-child {
+  font-weight: 600;
+}
+
+.weapon-meta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Buttons */
+
+.btn {
+  border-radius: 999px;
+  border: 1px solid #2a3148;
+  background: #151b30;
+  color: var(--text);
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: background var(--transition-fast), transform var(--transition-fast),
+    box-shadow var(--transition-fast), border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, var(--accent-strong), #ffd56b);
+  color: #1b1305;
+  border-color: transparent;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+.btn.ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-muted);
+}
+
+.btn[aria-disabled="true"],
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn:not(:disabled):not([aria-disabled="true"]):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
+  background-color: #1e2640;
+}
+
+.btn.primary:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Room */
+
+.room {
+  grid-area: room;
+  background: var(--bg-elevated);
+  border-radius: 1rem;
+  padding: 0.75rem 1rem 1rem;
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+}
+
+.section-title {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.room-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.room-hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Cards */
+
+.card {
+  position: relative;
+  border-radius: var(--card-radius);
+  padding: 0.6rem 0.5rem;
+  background: #151b30;
+  border: 1px solid #262d45;
+  box-shadow: var(--shadow-card);
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: transform var(--transition-med), box-shadow var(--transition-med),
+    border-color var(--transition-med), background var(--transition-med),
+    opacity var(--transition-fast);
+}
+
+.card-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.9rem;
+}
+
+.card-rank {
+  font-weight: 600;
+}
+
+.card-suit {
+  font-size: 0.9rem;
+}
+
+.card-type {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.card-footer {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.card.monster {
+  background: radial-gradient(circle at top, #2b1b2f 0, #151020 55%);
+  border-color: #4b2a5a;
+}
+
+.card.monster .card-rank,
+.card.monster .card-suit {
+  color: #ff6b9c;
+}
+
+.card.weapon {
+  background: radial-gradient(circle at top, #1b2f2b 0, #101b15 55%);
+  border-color: #3a7f6a;
+}
+
+.card.weapon .card-rank,
+.card.weapon .card-suit {
+  color: #4cd964;
+}
+
+.card.potion {
+  background: radial-gradient(circle at top, #2b243a 0, #151020 55%);
+  border-color: #7b5cff;
+}
+
+.card.potion .card-rank,
+.card.potion .card-suit {
+  color: #c3a6ff;
+}
+
+.card.carry {
+  box-shadow: 0 0 0 2px var(--accent-strong), var(--shadow-card);
+}
+
+.card.resolved {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.card.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.card:hover:not(.resolved):not(.disabled) {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+}
+
+.card:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring), var(--shadow-card);
+}
+
+/* Flip animation */
+
+@keyframes card-flip {
+  0% {
+    transform: rotateY(90deg) translateY(6px);
+    opacity: 0;
+  }
+  100% {
+    transform: rotateY(0deg) translateY(0);
+    opacity: 1;
+  }
+}
+
+.card.revealed {
+  animation: card-flip 260ms var(--transition-med);
+  transform-origin: center;
+}
+
+/* Log */
+
+.log-section {
+  grid-area: log;
+  background: var(--bg-elevated-soft);
+  border-radius: 1rem;
+  padding: 0.75rem 1rem 0.75rem;
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  min-height: 160px;
+}
+
+.log {
+  margin-top: 0.25rem;
+  padding: 0.5rem 0.25rem 0.25rem;
+  border-radius: 0.75rem;
+  background: #090d1a;
+  border: 1px solid #181d30;
+  overflow-y: auto;
+  max-height: 260px;
+  font-size: 0.8rem;
+}
+
+.log-entry {
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.5rem;
+  margin-bottom: 0.15rem;
+}
+
+.log-entry span.time {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  margin-right: 0.4rem;
+}
+
+.log-entry.info {
+  color: var(--text);
+}
+
+.log-entry.heal {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.log-entry.damage {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.log-entry.weapon {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Modals */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 4, 12, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 40;
+}
+
+.modal {
+  position: relative;
+  background: #0b1020;
+  border-radius: 1rem;
+  padding: 1rem 1.25rem 1rem;
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-soft);
+  max-width: 520px;
+  width: 100%;
+  max-height: 90vh;
+}
+
+.modal-scroll {
+  overflow-y: auto;
+}
+
+.modal h2 {
+  margin-top: 0;
+}
+
+.modal h3 {
+  margin-bottom: 0.25rem;
+}
+
+.modal h4 {
+  margin-bottom: 0.15rem;
+}
+
+.modal p {
+  margin-top: 0.15rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.modal ul,
+.modal ol {
+  margin-top: 0.15rem;
+  margin-bottom: 0.4rem;
+  padding-left: 1.1rem;
+  font-size: 0.9rem;
+}
+
+.modal-actions {
+  margin-top: 0.75rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.modal-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+/* Focus */
+
+:focus-visible {
+  outline: none;
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Responsive */
+
+@media (min-width: 768px) {
+  .app-main {
+    grid-template-areas:
+      "hud hud"
+      "room log";
+    grid-template-columns: 3fr 2fr;
+    grid-template-rows: auto minmax(260px, 1fr);
+  }
+
+  .hud {
+    padding: 0.9rem 1.25rem;
+  }
+
+  .room {
+    padding: 1rem 1.25rem 1.1rem;
+  }
+
+  .log-section {
+    padding: 1rem 1.25rem 0.9rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .hud-group-controls {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .room-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
